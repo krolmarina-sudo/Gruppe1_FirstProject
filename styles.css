@@ -1,14 +1,39 @@
-
+/*
+  Zeile für die Tailwind-Erweiterung in VS Code.
+  Der 404-Fehler zu "tailwindcss" im Browser ist harmlos.
+*/
 @import "tailwindcss";
 
-/* Header: oben weiß, beim Scrollen wird er farblich */
+/*
+  Header: oben weiß, beim Scrollen blendet ein Farbverlauf ein.
+  Zwischen Logo und Button ist er kräftig, nach außen läuft er in Weiß aus.
+*/
 .site-header::before {
+  --weiss: 1rem; /* so weit ist der Rand ganz weiß */
+  --voll: 4rem; /* ab hier ist die Farbe voll da */
+
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(to right, #f4c77b, #e08e5f);
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--weiss),
+    black var(--voll),
+    black calc(100% - var(--voll)),
+    transparent calc(100% - var(--weiss))
+  );
   opacity: 0;
+}
+
+/* Ab 768 px: --abstand ist der Platz zwischen Bildschirmrand und Logo */
+@media (min-width: 48rem) {
+  .site-header::before {
+    --abstand: calc((100% - 80rem) / 2 + 2rem);
+    --weiss: max(2rem, calc(var(--abstand) * 0.75));
+    --voll: max(var(--abstand), calc(var(--weiss) + 4rem));
+  }
 }
 
 @supports (animation-timeline: scroll()) {
@@ -26,4 +51,14 @@
   to {
     opacity: 1;
   }
+}
+
+/* Überschriften: Linie, die wie der Header nach außen ausläuft */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 8rem;
+  height: 0.25rem;
+  margin: 1rem auto 0;
+  background: linear-gradient(to right, transparent, #f4c77b, #e08e5f, transparent);
 }
