@@ -1,97 +1,77 @@
-<!doctype html>
-<html lang="de" class="scroll-pt-18 motion-safe:scroll-smooth">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tierheim – Helfen und Spenden</title>
-
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <style type="text/tailwindcss">
-      @theme {
-        --font-sans: "Montserrat", sans-serif;
-        --color-brand-dark: #2b1b17;
-        --color-brand-cream: #fff5ee;
-        --color-brand-sand: #dcc5ba;
-        --color-brand-honey: #f4c77b;
-        --color-brand-terra: #e08e5f;
-      }
-    </style>
-
-    <link rel="stylesheet" href="styles.css" />
-    <script src="include.js" defer></script>
-  </head>
-
-  <body>
-    <div data-include="templates/header.html"></div>
-
-    <main>
-      <!-- Glücklich vermittelt -->
-      <section id="vermittelt" aria-labelledby="vermittelt-title" class="bg-white px-4 py-12 text-brand-dark md:px-8 md:py-20">
-        <div class="mx-auto grid max-w-7xl overflow-hidden rounded-2xl bg-brand-cream shadow-sm md:grid-cols-2">
-          <img
-            src="https://placehold.co/800x600/f4c77b/2b1b17?text=Judy"
-            alt="Platzhalter für ein Foto von Judy"
-            width="800"
-            height="600"
-            class="h-64 w-full object-cover md:h-full"
-          />
-          <div class="p-6 md:p-12">
-            <h1 id="vermittelt-title" class="text-3xl font-bold md:text-4xl">Glücklich vermittelt: Judy</h1>
-            <p class="mt-4">Judy hat ein neues Zuhause gefunden. Wir freuen uns mit ihr und ihrer neuen Familie.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Spenden, Patenschaften, Ehrenamt -->
-      <section id="spenden" aria-labelledby="spenden-title" class="bg-brand-cream px-4 py-12 text-brand-dark md:px-8 md:py-20">
-        <div class="mx-auto max-w-7xl">
-          <h2 id="spenden-title" class="section-title mb-8 text-center text-3xl font-bold">So kannst du helfen</h2>
-
-          <div class="grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
+<section id="vermittelt"
+    class="m-4">
+    <h2 class="mb-8 text-3xl font-bold text-[#2B1B17] my-4">Gl&uuml;cklich vermittelt</h2>
+    <section id="tiere" 
+        class="grid gap-8 sm:grid-cols-1 lg:grid-cols-3">
+        <article class=" rounded-2xl bg-brand-sand">
             <img
-              src="https://placehold.co/800x600/dcc5ba/2b1b17?text=Bild"
-              alt="Platzhalter für ein Foto aus dem Tierheim"
-              width="800"
-              height="600"
-              class="h-64 w-full rounded-2xl object-cover md:h-full"
+                src="assets/Pictures/judy.png"
+                alt="Netter Jack Russel-Mix Judy weiblich 18 Jahre alt"
+                class="aspect-15/14 w-full object-cover object-top rounded-tl-2xl rounded-tr-2xl"
             />
-            <ul class="grid gap-4 md:gap-6">
-              <li class="rounded-2xl bg-white p-6 shadow-sm">
-                <h3 class="font-bold">Spenden</h3>
-                <p class="mt-2 text-sm">Deine Spende hilft uns bei Futter, Tierarztkosten und Unterbringung.</p>
-              </li>
-              <li class="rounded-2xl bg-white p-6 shadow-sm">
-                <h3 class="font-bold">Patenschaften</h3>
-                <p class="mt-2 text-sm">Unterstütze ein bestimmtes Tier regelmäßig, auch wenn du es nicht aufnehmen kannst.</p>
-              </li>
-              <li class="rounded-2xl bg-white p-6 shadow-sm">
-                <h3 class="font-bold">Ehrenamt</h3>
-                <p class="mt-2 text-sm">Schenke unseren Tieren Zeit, zum Beispiel beim Gassigehen oder bei der Pflege.</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Flyer -->
-      <section id="download" aria-labelledby="download-title" class="bg-white px-4 py-12 text-brand-dark md:px-8 md:py-20">
-        <div class="mx-auto max-w-xl text-center">
-          <h2 id="download-title" class="section-title mb-8 text-3xl font-bold">Unser Flyer</h2>
-          <p class="text-sm font-semibold md:text-base">Alles Wichtige auf einen Blick, zum Ausdrucken und Weitergeben.</p>
-          <!-- Platzhalter: später href="assets/flyer.pdf" download -->
-          <a href="#download" class="mt-6 inline-block rounded-lg bg-brand-dark px-8 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75">
-            Flyer herunterladen
-          </a>
-        </div>
-      </section>
-
-      <!-- Kontakt: dieselbe Datei wie auf der Startseite -->
-      <div data-include="templates/contact.html"></div>
-    </main>
-  </body>
-</html>
+            <div class="p-4">
+                <h3 class="text-lg font-bold">Judy</h3>
+                <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                <dt class="font-semibold">Alter:</dt>
+                <dd>18 Jahre</dd>
+                <dt class="font-semibold">Rasse:</dt>
+                <dd>Jack Russell-Mix</dd>
+                </dl>
+            </div>
+        </article>
+        <article class=" rounded-2xl bg-brand-sand">
+            <img
+                src="assets/Pictures/malou.png"
+                alt="Hauskatze Malou weiblich 3 Jahre alt"
+                class="aspect-15/14 w-full object-cover object-top  rounded-tl-2xl rounded-tr-2xl"
+            />
+            <div class="p-4">
+                <h3 class="text-lg font-bold">Malou</h3>
+                <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                <dt class="font-semibold">Alter:</dt>
+                <dd>3 Jahre</dd>
+                <dt class="font-semibold">Rasse:</dt>
+                <dd>Hauskatze</dd>
+                </dl>
+            </div>
+        </article>
+    </section>
+</section>
+<section id="spenden"
+    class="flex flex-col m-4">
+    <h2 class="mb-8 text-3xl font-bold text-[#2B1B17] my-4">Unsere Agentur unterst&uuml;tzen</h2>
+    <section class="flex flex-row">
+        <article class="bg-brand-sand rounded-lg basis-1/4 mx-2 sm:hidden">
+            <img class="rounded-lg w-full h-full" 
+            src="../assets/Pictures/Schpenden.png">
+        </article>
+        <article class="bg-brand-sand rounded-lg basis-1/4 mx-2 p-2">
+            <div id="head" class="text-[#2B1B17] font-bold">
+            Spenden
+            </div>
+            <div id="text" class="text-[#2B1B17]">
+            IBAN: DE00 0000 0000 0000 0000 00<br>
+            PayPal: zahlung@beispiel.de
+            </div>
+        </article>
+        <article class="bg-brand-sand rounded-lg basis-1/4 mx-2 p-2">
+            <div id="head" class="text-[#2B1B17] font-bold inline-block">
+            Patenschaften
+            </div>
+            <div id="text" class="text-[#2B1B17] inline-block">
+            Wir suchen tierliebe Menschen, die die Tiere mit einer Patenschaft unterstützen. 
+            Damit erleichtern Sie uns, diesen Tieren eine optimale Pflege und Versorgung 
+            der Tiere zu gewährleisten.
+            </div>
+        </article>
+        <article class="bg-brand-sand rounded-lg basis-1/4 mx-2 p-2">
+            <div id="head" class="text-[#2B1B17] font-bold">
+            Ehrenamt
+            </div>
+            <div id="text" class="text-[#2B1B17]">
+            Gerne nehmen wir allerm&ouml;gliche Hilfe an: von Hundentrainer bis Putzenhilfe 
+            oder Kuchenspender sind alle herzlich willkommen.
+            </div>
+        </article>
+    </section>
+</section>
