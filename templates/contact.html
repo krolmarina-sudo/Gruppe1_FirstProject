@@ -1,0 +1,38 @@
+<section id="contact" aria-labelledby="contact-title" class="bg-white px-4 py-12 text-brand-dark md:px-8 md:py-20">
+
+  <!-- Card mit dem Farbverlauf aus dem Header -->
+  <div class="mx-auto max-w-3xl rounded-2xl bg-linear-to-r from-brand-honey to-brand-terra p-6 shadow-sm md:p-10">
+
+    <!-- Überschrift und Einleitung -->
+    <h2 id="contact-title" class="mb-8 text-center text-3xl font-bold">Hast du Fragen? Wir helfen dir gern.</h2>
+    <p class="text-center text-sm font-semibold md:text-base">
+      Hinterlasse uns deine E-Mail-Adresse, und wir melden uns bei dir.
+    </p>
+
+    <!-- Themen: Handy untereinander, ab sm nebeneinander -->
+    <ul class="mt-6 flex flex-col items-center gap-2 text-sm font-semibold sm:flex-row sm:justify-center sm:gap-8">
+      <li><span aria-hidden="true" class="mr-1 font-bold">✓</span> Fragen zur Adoption</li>
+      <li><span aria-hidden="true" class="mr-1 font-bold">✓</span> Tipps zur Haltung</li>
+    </ul>
+
+    <!-- Formular: prüft die Eingabe, sendet aber noch nichts -->
+    <form method="dialog" class="mx-auto mt-8 max-w-xl">
+      <label for="email" class="block text-sm font-semibold">Deine E-Mail-Adresse</label>
+      <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="name@beispiel.de"
+          class="w-full rounded-lg bg-white px-4 py-3 text-base placeholder:text-brand-dark/70 sm:flex-1"
+        />
+        <button type="submit" class="cursor-pointer rounded-lg bg-brand-dark px-8 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75">
+          Absenden
+        </button>
+      </div>
+    </form>
+
+  </div>
+</section>
