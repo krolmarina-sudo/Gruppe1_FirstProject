@@ -8,6 +8,7 @@
   --voll: 4rem; /* ab hier ist die Farbe voll da */
 }
 
+/* Ab 768 px: --abstand ist der Platz zwischen Bildschirmrand und Inhalt */
 @media (min-width: 48rem) {
   .site-header,
   #tiere,
@@ -59,6 +60,7 @@
   }
 }
 
+/* Überschriften: Linie, die wie der Header nach außen ausläuft */
 .section-title::after {
   content: "";
   display: block;
@@ -68,6 +70,7 @@
   background: linear-gradient(to right, transparent, #f4c77b, #e08e5f, transparent);
 }
 
+/* Farbige Abschnitte: helle Header-Farben, die nach außen in Weiß auslaufen */
 #tiere,
 #spenden {
   background: linear-gradient(
@@ -77,4 +80,196 @@
     #f9e6dc calc(100% - var(--voll)),
     white calc(100% - var(--weiss))
   );
+}
+
+/*
+  Tierkarten: Die Karte wächst zum Popup und schrumpft wieder zurück.
+  --p läuft von 0 (Karte) bis 1 (Popup), daraus wird alles berechnet.
+*/
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+html {
+  scrollbar-gutter: stable; /* nichts verrutscht, wenn die Scrollleiste verschwindet */
+}
+
+/* Seite scrollt nicht, solange ein Popup offen ist */
+html:has(.karte-popup:popover-open) {
+  overflow: hidden;
+  background: #807674; /* Platz der Scrollleiste, so dunkel wie der Rest */
+}
+
+/* Die Karte ist unsichtbar, solange ihr Popup offen ist */
+.karte {
+  anchor-name: --karte;
+  anchor-scope: --karte;
+  transition: opacity 0s 0.38s;
+}
+
+.karte:has(> .karte-popup:popover-open) {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.karte-popup {
+  /* Maße im offenen Zustand, zuerst fürs Handy */
+  --breite: min(56rem, 100% - 2rem);
+  --hoehe: min(44rem, 90dvh);
+  --bild-breite: 100%;
+  --bild-hoehe: 34%;
+  --text-links: 0%;
+  --text-oben: 34%;
+  --innen: 1.5rem;
+
+  position: fixed;
+  position-anchor: --karte;
+  position-visibility: always;
+  inset: auto;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  container-type: size;
+
+  /* Ersatz für Browser, die anchor() nicht kennen */
+  left: calc(50% - var(--breite) / 2);
+  top: calc(50% - var(--hoehe) / 2);
+  width: var(--breite);
+  height: var(--hoehe);
+
+  --p: 0;
+  transition:
+    --p 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+}
+
+/* Position und Größe: Mischung aus Karte und Popup */
+@supports (width: anchor-size(width)) {
+  .karte-popup {
+    left: calc(var(--p) * (50% - var(--breite) / 2) + (1 - var(--p)) * anchor(left));
+    top: calc(var(--p) * (50% - var(--hoehe) / 2) + (1 - var(--p)) * anchor(top));
+    width: calc(var(--p) * var(--breite) + (1 - var(--p)) * anchor-size(width));
+    height: calc(var(--p) * var(--hoehe) + (1 - var(--p)) * anchor-size(height));
+  }
+}
+
+@supports not (width: anchor-size(width)) {
+  .karte-popup {
+    opacity: var(--p);
+  }
+}
+
+.karte-popup:popover-open {
+  --p: 1;
+}
+
+@starting-style {
+  .karte-popup:popover-open {
+    --p: 0;
+  }
+}
+
+/* Ab Tablet und auf Handys im Querformat: Bild links, Text rechts */
+@media (min-width: 48rem), (min-width: 35rem) and (orientation: landscape) {
+  .karte-popup {
+    --hoehe: min(32rem, 90dvh);
+    --bild-breite: 50%;
+    --bild-hoehe: 100%;
+    --text-links: 50%;
+    --text-oben: 0%;
+  }
+
+  /* Text blendet unterwegs aus, damit er nicht über das Bild läuft */
+  .karte-text {
+    opacity: max(1 - var(--p) * 5, var(--p) * 4 - 3);
+  }
+}
+
+@media (min-width: 48rem) {
+  .karte-popup {
+    --innen: 2.5rem;
+  }
+}
+
+/* Abgedunkelter Hintergrund */
+.karte-popup::backdrop {
+  background: rgb(43 27 23 / 0.6);
+  opacity: 0;
+  transition:
+    opacity 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+}
+
+.karte-popup:popover-open::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .karte-popup:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+
+/* 93.333cqw = Bildhöhe auf der Karte (Seitenverhältnis 15/14) */
+.karte-bild {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - var(--p) * (100% - var(--bild-breite)));
+  height: calc(var(--p) * var(--bild-hoehe) + (1 - var(--p)) * 93.333cqw);
+}
+
+.karte-text {
+  position: absolute;
+  top: calc(var(--p) * var(--text-oben) + (1 - var(--p)) * 93.333cqw);
+  left: calc(var(--p) * var(--text-links));
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(1.5rem + var(--p) * (var(--innen) - 1.5rem));
+}
+
+.karte-text h3 {
+  font-size: calc(1.125rem + var(--p) * 0.75rem);
+  line-height: calc(1.75rem + var(--p) * 0.5rem);
+}
+
+/* Beschreibung und ✕ erscheinen erst in der zweiten Hälfte */
+.karte-beschreibung,
+.karte-schliessen {
+  opacity: calc(var(--p) * 2 - 1);
+}
+
+/* Der Button der Karte blendet beim Wachsen aus */
+.karte-popup::after {
+  content: "Kennenlernen" / "";
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #2b1b17;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  opacity: calc(1 - var(--p) * 4);
+  pointer-events: none;
+}
+
+/* Wer am Gerät weniger Bewegung eingestellt hat, bekommt keine Animation */
+@media (prefers-reduced-motion: reduce) {
+  .karte,
+  .karte-popup,
+  .karte-popup::backdrop {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
 }
