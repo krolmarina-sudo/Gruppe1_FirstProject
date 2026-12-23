@@ -1,9 +1,14 @@
+/*
+  Zeile für die Tailwind-Erweiterung in VS Code.
+  Der 404-Fehler zu "tailwindcss" im Browser ist harmlos.
+*/
 @import "tailwindcss";
 
 /* Auslaufen nach außen: gemeinsame Werte für Header und farbige Abschnitte */
 .site-header,
 #tiere,
-#spenden {
+#testimonials,
+#ueber-uns {
   --weiss: 1rem; /* so weit ist der Rand ganz weiß */
   --voll: 4rem; /* ab hier ist die Farbe voll da */
 }
@@ -12,7 +17,8 @@
 @media (min-width: 48rem) {
   .site-header,
   #tiere,
-  #spenden {
+  #testimonials,
+  #ueber-uns {
     --abstand: calc((100% - 80rem) / 2 + 2rem);
     --weiss: max(2rem, calc(var(--abstand) * 0.1));
     --voll: max(var(--abstand), calc(var(--weiss) + 4rem));
@@ -70,16 +76,28 @@
   background: linear-gradient(to right, transparent, #f4c77b, #e08e5f, transparent);
 }
 
-/* Farbige Abschnitte: helle Header-Farben, die nach außen in Weiß auslaufen */
+/*
+  Farbige Abschnitte: jeder zweite Abschnitt, immer mit weißen Karten.
+  Helle Header-Farben, die nach allen Seiten weich in Weiß auslaufen.
+*/
 #tiere,
-#spenden {
-  background: linear-gradient(
-    to right,
-    white var(--weiss),
-    #fdf1de var(--voll),
-    #f9e6dc calc(100% - var(--voll)),
-    white calc(100% - var(--weiss))
-  );
+#testimonials,
+#ueber-uns {
+  background:
+    linear-gradient(
+      to bottom,
+      white,
+      rgb(255 255 255 / 0) 6rem,
+      rgb(255 255 255 / 0) calc(100% - 6rem),
+      white
+    ),
+    linear-gradient(
+      to right,
+      white var(--weiss),
+      #fdf1de var(--voll),
+      #f9e6dc calc(100% - var(--voll)),
+      white calc(100% - var(--weiss))
+    );
 }
 
 /*
