@@ -7,10 +7,50 @@
                 alt="Bild 'Wir helfen Ihr neues Familienmitglied zu finden'"
                 class="w-1/2 justify-self-center rounded-tl-2xl rounded-tr-2xl"/>
             <div class="p-4">
-              Sie m&ouml;chten einem Tier aus dem Tierschutz ein liebevolles Zuhause schenken? 
-              Wir unterst&uuml;tzen Sie dabei, den zu Ihnen passenden tierischen Begleiter zu finden. 
-              Gemeinsam suchen wir ein Tier, das zu Ihrem Leben, Ihren Ressourcen und Ihrem Zuhause passt. 
-              Schenken Sie einem Tier eine zweite Chance und ein neues Zuhause voller Liebe!
+                <form action="mailto:info@adoptionsagentur.de" 
+                      class="rounded-2xl bg-brand-cream p-6 shadow-sm"
+                      method="post" enctype="text/plain">
+
+                    <label for="art">Art</label>
+                    <select  type="select" id="art" name="art">
+                        <option value="hund">Hund</option>
+                        <option value="katze">Katze</option>
+                        <option value="bird">V&ouml;gel</option>
+                        <option value="bunny">Kanninchen</option>
+                        <option value="exot">Exoten</option>
+                    </select><br><br>
+
+                    <label for="rasse">Rasse</label>
+                    <select  put type="select" id="rasse" name="rasse">
+                        <option value="mischling">Mischling</option>
+                        <option value="husky">Husky</option>
+                        <option value="jackrussel">Jack Russel</option>
+                        <option value="labrador">Labrador</option>
+                        <option value="schaferhund">Sch&auml;ferhund</option>                       
+                    </select><br><br>
+
+                    <label for="mail">Geschlecht</label>
+                    <select  type="select" id="mail" name="mail">
+                        <option value="mail">M&auml;nnlich</option>
+                        <option value="femail">Weiblich</option>                       
+                    </select><br><br>
+
+                    <label for="edge">Alter</label>
+                    <input type="text" id="edge" name="edge"><br><br>
+
+                    <label for="locate">Tierheim</label>
+                    <select  type="text" id="locate" name="locate">
+                        <option value="th1">Tierheim K&ouml;ln-Bonn</option>
+                        <option value="th2">Tierheim D&uuml;sseldorf</option>
+                        <option value="th3">Tierheim Oberhausen</option>
+                        <option value="th4">Tierheim Dortmund</option>
+                        <option value="th5">Tierheim Neuss</option>                          
+                    </select><br><br>
+
+                    <label for="message">Bemerkungen</label><br><br>
+                    <textarea id="message" name="message" rows="4" ></textarea><br><br>
+                    <button type="submit" value="Absenden">Absenden</button>
+                </form>
             </div>
         </article>
     </section>
