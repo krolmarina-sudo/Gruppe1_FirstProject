@@ -1,0 +1,108 @@
+<!-- Wunschtier: Formular für alle, die bei den Tierkarten nichts gefunden haben -->
+<section id="wunschtier" aria-labelledby="wunschtier-title" class="bg-white px-4 py-12 text-brand-dark md:px-8 md:py-20">
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Überschrift und Einleitung -->
+    <h2 id="wunschtier-title" class="section-title mb-8 text-center text-3xl font-bold">Wir helfen dir, dein neues Familien&shy;mitglied zu finden</h2>
+    <p class="mx-auto max-w-xl text-center text-sm font-semibold md:text-base">
+      War dein Wunschtier noch nicht dabei? Beschreibe es uns, und wir suchen mit.
+    </p>
+
+    <!-- Card: Bild oben, Formular darunter -->
+    <div class="mt-8 overflow-hidden rounded-2xl bg-brand-cream shadow-sm md:mt-12">
+      <!-- Das Bild wird nie abgeschnitten: Handy volle Breite, ab 768px mittig und höchstens 448px hoch -->
+      <img
+        src="assets/pictures/adopt-help.jpeg"
+        alt=""
+        class="w-full md:mx-auto md:mt-10 md:max-h-112 md:w-auto md:rounded-2xl"
+      />
+
+      <!-- mailto: öffnet das Mailprogramm mit den Angaben, gesendet wird erst dort -->
+      <form action="mailto:info@beispiel.de?subject=Wunschtier" method="post" enctype="text/plain" class="p-6 md:p-10">
+
+        <!-- Felder: Handy untereinander, ab 640px zwei Spalten -->
+        <div class="grid gap-4 sm:grid-cols-2 md:gap-6">
+          <div>
+            <label for="wunsch-tierart" class="block text-sm font-semibold">Tierart</label>
+            <select id="wunsch-tierart" name="Tierart" class="mt-2 w-full rounded-lg border border-brand-dark/60 bg-white px-4 py-3 text-base">
+              <option>Hund</option>
+              <option>Katze</option>
+              <option>Vogel</option>
+              <option>Kaninchen</option>
+              <option>Exot</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="wunsch-rasse" class="block text-sm font-semibold">Rasse</label>
+            <select id="wunsch-rasse" name="Rasse" class="mt-2 w-full rounded-lg border border-brand-dark/60 bg-white px-4 py-3 text-base">
+              <option>Egal</option>
+              <optgroup label="Hunde">
+                <option>Husky</option>
+                <option>Jack Russell</option>
+                <option>Labrador</option>
+                <option>Mischling</option>
+                <option>Schäferhund</option>
+              </optgroup>
+              <optgroup label="Katzen">
+                <option>Britisch Kurzhaar</option>
+                <option>Europäisch Kurzhaar</option>
+                <option>Maine Coon</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label for="wunsch-geschlecht" class="block text-sm font-semibold">Geschlecht</label>
+            <select id="wunsch-geschlecht" name="Geschlecht" class="mt-2 w-full rounded-lg border border-brand-dark/60 bg-white px-4 py-3 text-base">
+              <option>Egal</option>
+              <option>Männlich</option>
+              <option>Weiblich</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="wunsch-alter" class="block text-sm font-semibold">Alter</label>
+            <select id="wunsch-alter" name="Alter" class="mt-2 w-full rounded-lg border border-brand-dark/60 bg-white px-4 py-3 text-base">
+              <option>Egal</option>
+              <option>Bis 1 Jahr</option>
+              <option>2 bis 4 Jahre</option>
+              <option>5 bis 8 Jahre</option>
+              <option>Ab 9 Jahre</option>
+            </select>
+          </div>
+
+          <!-- sm:col-span-2: geht über beide Spalten -->
+          <div class="sm:col-span-2">
+            <label for="wunsch-tierheim" class="block text-sm font-semibold">Tierheim</label>
+            <select id="wunsch-tierheim" name="Tierheim" class="mt-2 w-full rounded-lg border border-brand-dark/60 bg-white px-4 py-3 text-base">
+              <option>Egal</option>
+              <option>Tierheim Bonn</option>
+              <option>Tierheim Dortmund</option>
+              <option>Tierheim Düsseldorf</option>
+              <option>Tierheim Köln</option>
+              <option>Tierheim Neuss</option>
+              <option>Tierheim Oberhausen</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="wunsch-bemerkungen" class="block text-sm font-semibold">Bemerkungen</label>
+            <textarea
+              id="wunsch-bemerkungen"
+              name="Bemerkungen"
+              rows="4"
+              placeholder="Zum Beispiel: Wir haben Kinder und einen Garten."
+              class="mt-2 w-full rounded-lg border border-brand-dark/60 bg-white px-4 py-3 text-base placeholder:text-brand-dark/70"
+            ></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="mt-6 w-full cursor-pointer rounded-lg bg-brand-dark px-8 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75 sm:w-auto">
+          Absenden
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>

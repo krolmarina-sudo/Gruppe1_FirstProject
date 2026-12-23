@@ -1,0 +1,68 @@
+<header class="site-header sticky top-0 z-50 bg-white">
+  <div class="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8">
+
+    <!-- Logo -->
+    <a href="#top">
+      <img src="assets/pictures/logo-icon.svg" alt="Tierheim, zum Seitenanfang" width="48" height="48" class="h-8 w-auto" />
+    </a>
+
+    <!-- Navigation -->
+    <nav aria-label="Hauptmenü" class="hidden lg:block">
+      <ul class="flex items-center gap-6 text-sm font-semibold text-brand-dark xl:gap-8">
+        <li><a href="#top" class="hover:underline">Start</a></li>
+        <li><a href="#service" class="hover:underline">Adoption</a></li>
+        <li><a href="#tiere" class="hover:underline">Tiere</a></li>
+        <li><a href="#testimonials-title" class="hover:underline">Vermittelt</a></li>
+        <li><a href="#spenden" class="hover:underline">Spenden</a></li>
+        <li><a href="#ueber-uns" class="hover:underline">Über uns</a></li>
+        <li><a href="#contact" class="hover:underline">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3 text-brand-dark">
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="#wunschtier" aria-label="Tiere suchen" class="rounded p-2 hover:bg-brand-cream">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-5">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg>
+        </a>
+        <button type="button" aria-label="Konto" class="cursor-pointer rounded p-2 hover:bg-brand-cream">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-5">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 21a7 7 0 0 1 14 0" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Anmelden ohne Funktion -->
+      <button type="button" class="cursor-pointer rounded bg-brand-dark px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 active:opacity-75 md:px-6">
+        Anmelden
+      </button>
+
+      <!-- Mobiles Menü -->
+      <details class="group lg:hidden">
+        <summary aria-label="Menü" class="cursor-pointer list-none rounded p-2 [&::-webkit-details-marker]:hidden">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-6">
+            <path class="group-open:hidden" d="M4 6h16M4 12h16M4 18h16" />
+            <path class="hidden group-open:block" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </summary>
+
+        <nav aria-label="Mobiles Menü" onclick="if (event.target.closest('a')) this.closest('details').open = false" class="absolute inset-x-0 top-full z-10 max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-white px-4 pb-6 shadow-lg">
+          <ul class="flex flex-col font-semibold">
+            <li><a href="#top" class="block py-3">Start</a></li>
+            <li><a href="#service" class="block py-3">Adoption</a></li>
+            <li><a href="#tiere" class="block py-3">Tiere</a></li>
+            <li><a href="#testimonials-title" class="block py-3">Vermittelt</a></li>
+            <li><a href="#spenden" class="block py-3">Spenden</a></li>
+            <li><a href="#ueber-uns" class="block py-3">Über uns</a></li>
+            <li><a href="#contact" class="block py-3">Kontakt</a></li>
+          </ul>
+        </nav>
+      </details>
+
+    </div>
+  </div>
+</header>
