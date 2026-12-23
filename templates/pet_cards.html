@@ -3,54 +3,22 @@
   <div class="mx-auto max-w-7xl">
     <h2 id="pets-title" class="section-title mb-8 text-center text-3xl font-bold">Diese Tiere suchen ein Zuhause</h2>
 
-    <!-- Die ersten 3 Tiere. Grid: Handy 1, ab 640px 2, ab 768px 3 Spalten -->
-    <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
-      <!-- Aida: jede Karte ist ein eigenes article -->
-      <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
-        <!-- aspect-15/14: alle Bilder haben das gleiche Seitenverhältnis -->
-        <img
-          src="assets/Pictures/aida.png"
-          alt="Sibirischer Husky Aida"
-          class="aspect-15/14 w-full object-cover object-center"
-        />
-        <div class="flex grow flex-col p-6">
-          <h3 class="text-lg font-bold">Aida</h3>
-          <!-- dl: Liste aus Begriff (dt) und Wert (dd) -->
-          <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-            <dt class="font-semibold">Alter:</dt>
-            <dd>5 Jahre</dd>
-            <dt class="font-semibold">Rasse:</dt>
-            <dd>Sibirischer Husky</dd>
-            <dt class="font-semibold">Tierheim:</dt>
-            <dd>Bei Dominik zuhause</dd>
-          </dl>
-          <!-- popovertarget: öffnet das Popup mit dieser id, ohne JavaScript -->
-          <div class="mt-auto pt-6">
-            <button
-              type="button"
-              popovertarget="aida-details"
-              class="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75"
-            >
-              Kennenlernen<span class="sr-only">: Aida</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Popup: wächst aus der Karte heraus, Animation siehe styles.css -->
-        <dialog
-          popover
-          id="aida-details"
-          aria-labelledby="aida-title"
-          class="karte-popup rounded-2xl bg-white text-brand-dark shadow-xl"
-        >
+    <!-- group/tiere: Die Karten merken, zu welchem Tier ein Pfeil gesprungen ist -->
+    <div class="group/tiere">
+      <!-- Grid: Handy 1, ab 640px 2, ab 768px 3 Spalten -->
+      <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+        <!-- Aida: jede Karte ist ein eigenes article -->
+        <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+          <!-- aspect-15/14: alle Bilder haben das gleiche Seitenverhältnis -->
           <img
             src="assets/Pictures/aida.png"
             alt="Sibirischer Husky Aida"
-            class="karte-bild object-cover object-center"
+            class="aspect-15/14 w-full object-cover object-center"
           />
-          <div class="karte-text">
-            <h3 id="aida-title" class="font-bold">Aida</h3>
-            <dl class="mt-3 shrink-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+          <div class="flex grow flex-col p-6">
+            <h3 class="text-lg font-bold">Aida</h3>
+            <!-- dl: Liste aus Begriff (dt) und Wert (dd) -->
+            <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt class="font-semibold">Alter:</dt>
               <dd>5 Jahre</dd>
               <dt class="font-semibold">Rasse:</dt>
@@ -58,65 +26,67 @@
               <dt class="font-semibold">Tierheim:</dt>
               <dd>Bei Dominik zuhause</dd>
             </dl>
-            <div class="karte-beschreibung mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0">
-              <p>Hat 2 große Ohren, aber kann nicht hören.</p>
+            <!-- popovertarget: öffnet das Popup mit dieser id, ohne JavaScript -->
+            <div class="mt-auto pt-6">
+              <button
+                type="button"
+                popovertarget="aida-details"
+                class="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75"
+              >
+                Kennenlernen<span class="sr-only">: Aida</span>
+              </button>
             </div>
           </div>
-          <button
-            type="button"
-            popovertarget="aida-details"
-            popovertargetaction="hide"
-            aria-label="Schließen"
-            autofocus
-            class="karte-schliessen absolute top-4 right-4 size-10 cursor-pointer rounded-full bg-brand-dark text-lg font-bold text-white"
-          >
-            ✕
-          </button>
-        </dialog>
-      </article>
 
-      <!-- Jack -->
-      <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
-        <img
-          src="assets/Pictures/Jack-unsplash.jpg"
-          alt="Heller Labrador schaut fröhlich hechelnd in die Kamera"
-          class="aspect-15/14 w-full object-cover object-top"
-        />
-        <div class="flex grow flex-col p-6">
-          <h3 class="text-lg font-bold">Jack</h3>
-          <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-            <dt class="font-semibold">Alter:</dt>
-            <dd>3 Jahre</dd>
-            <dt class="font-semibold">Rasse:</dt>
-            <dd>Labrador</dd>
-            <dt class="font-semibold">Tierheim:</dt>
-            <dd>Tierheim Köln</dd>
-          </dl>
-          <div class="mt-auto pt-6">
+          <!-- Popup: wächst aus der Karte heraus, Animation siehe styles.css -->
+          <dialog
+            popover
+            id="aida-details"
+            aria-labelledby="aida-title"
+            class="karte-popup rounded-2xl bg-white text-brand-dark shadow-xl"
+          >
+            <img
+              src="assets/Pictures/aida.png"
+              alt="Sibirischer Husky Aida"
+              class="karte-bild object-cover object-center"
+            />
+            <div class="karte-text">
+              <h3 id="aida-title" class="font-bold">Aida</h3>
+              <dl class="mt-3 shrink-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                <dt class="font-semibold">Alter:</dt>
+                <dd>5 Jahre</dd>
+                <dt class="font-semibold">Rasse:</dt>
+                <dd>Sibirischer Husky</dd>
+                <dt class="font-semibold">Tierheim:</dt>
+                <dd>Bei Dominik zuhause</dd>
+              </dl>
+              <div class="karte-beschreibung mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0">
+                <p>Hat 2 große Ohren, aber kann nicht hören.</p>
+              </div>
+            </div>
             <button
               type="button"
-              popovertarget="jack-details"
-              class="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75"
+              popovertarget="aida-details"
+              popovertargetaction="hide"
+              aria-label="Schließen"
+              autofocus
+              class="karte-schliessen absolute top-4 right-4 size-10 cursor-pointer rounded-full bg-brand-dark text-lg font-bold text-white"
             >
-              Kennenlernen<span class="sr-only">: Jack</span>
+              ✕
             </button>
-          </div>
-        </div>
+          </dialog>
+        </article>
 
-        <dialog
-          popover
-          id="jack-details"
-          aria-labelledby="jack-title"
-          class="karte-popup rounded-2xl bg-white text-brand-dark shadow-xl"
-        >
+        <!-- Jack -->
+        <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
           <img
             src="assets/Pictures/Jack-unsplash.jpg"
             alt="Heller Labrador schaut fröhlich hechelnd in die Kamera"
-            class="karte-bild object-cover object-top"
+            class="aspect-15/14 w-full object-cover object-top"
           />
-          <div class="karte-text">
-            <h3 id="jack-title" class="font-bold">Jack</h3>
-            <dl class="mt-3 shrink-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+          <div class="flex grow flex-col p-6">
+            <h3 class="text-lg font-bold">Jack</h3>
+            <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt class="font-semibold">Alter:</dt>
               <dd>3 Jahre</dd>
               <dt class="font-semibold">Rasse:</dt>
@@ -124,66 +94,66 @@
               <dt class="font-semibold">Tierheim:</dt>
               <dd>Tierheim Köln</dd>
             </dl>
-            <div class="karte-beschreibung mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0">
-              <p>Jack ist ein echter Sonnenschein. Er begrüßt jeden mit wedelndem Schwanz und ist für lange Spaziergänge, Ballspiele und jedes Leckerli zu haben.</p>
-              <p class="mt-4">Er wünscht sich Menschen, die gern draußen sind und ihn überall dabeihaben möchten. Nach einem aktiven Tag liegt er am liebsten ganz nah bei dir.</p>
+            <div class="mt-auto pt-6">
+              <button
+                type="button"
+                popovertarget="jack-details"
+                class="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75"
+              >
+                Kennenlernen<span class="sr-only">: Jack</span>
+              </button>
             </div>
           </div>
-          <button
-            type="button"
-            popovertarget="jack-details"
-            popovertargetaction="hide"
-            aria-label="Schließen"
-            autofocus
-            class="karte-schliessen absolute top-4 right-4 size-10 cursor-pointer rounded-full bg-brand-dark text-lg font-bold text-white"
-          >
-            ✕
-          </button>
-        </dialog>
-      </article>
 
-      <!-- Luna -->
-      <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
-        <img
-          src="assets/Pictures/Luna-unsplash.jpg"
-          alt="Getigerte Katze mit großen Augen liegt auf einer Decke"
-          class="aspect-15/14 w-full object-cover object-top"
-        />
-        <div class="flex grow flex-col p-6">
-          <h3 class="text-lg font-bold">Luna</h3>
-          <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-            <dt class="font-semibold">Alter:</dt>
-            <dd>2 Jahre</dd>
-            <dt class="font-semibold">Rasse:</dt>
-            <dd>Europäisch Kurzhaar</dd>
-            <dt class="font-semibold">Tierheim:</dt>
-            <dd>Tierheim Köln</dd>
-          </dl>
-          <div class="mt-auto pt-6">
+          <dialog
+            popover
+            id="jack-details"
+            aria-labelledby="jack-title"
+            class="karte-popup rounded-2xl bg-white text-brand-dark shadow-xl"
+          >
+            <img
+              src="assets/Pictures/Jack-unsplash.jpg"
+              alt="Heller Labrador schaut fröhlich hechelnd in die Kamera"
+              class="karte-bild object-cover object-top"
+            />
+            <div class="karte-text">
+              <h3 id="jack-title" class="font-bold">Jack</h3>
+              <dl class="mt-3 shrink-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                <dt class="font-semibold">Alter:</dt>
+                <dd>3 Jahre</dd>
+                <dt class="font-semibold">Rasse:</dt>
+                <dd>Labrador</dd>
+                <dt class="font-semibold">Tierheim:</dt>
+                <dd>Tierheim Köln</dd>
+              </dl>
+              <div class="karte-beschreibung mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0">
+                <p>Jack ist ein echter Sonnenschein. Er begrüßt jeden mit wedelndem Schwanz und ist für lange Spaziergänge, Ballspiele und jedes Leckerli zu haben.</p>
+                <p class="mt-4">Er wünscht sich Menschen, die gern draußen sind und ihn überall dabeihaben möchten. Nach einem aktiven Tag liegt er am liebsten ganz nah bei dir.</p>
+              </div>
+            </div>
             <button
               type="button"
-              popovertarget="luna-details"
-              class="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75"
+              popovertarget="jack-details"
+              popovertargetaction="hide"
+              aria-label="Schließen"
+              autofocus
+              class="karte-schliessen absolute top-4 right-4 size-10 cursor-pointer rounded-full bg-brand-dark text-lg font-bold text-white"
             >
-              Kennenlernen<span class="sr-only">: Luna</span>
+              ✕
             </button>
-          </div>
-        </div>
+          </dialog>
+        </article>
 
-        <dialog
-          popover
-          id="luna-details"
-          aria-labelledby="luna-title"
-          class="karte-popup rounded-2xl bg-white text-brand-dark shadow-xl"
-        >
+        <!-- Luna -->
+        <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
           <img
             src="assets/Pictures/Luna-unsplash.jpg"
             alt="Getigerte Katze mit großen Augen liegt auf einer Decke"
-            class="karte-bild object-cover object-top"
+            class="aspect-15/14 w-full object-cover object-top"
           />
-          <div class="karte-text">
-            <h3 id="luna-title" class="font-bold">Luna</h3>
-            <dl class="mt-3 shrink-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+          <div class="flex grow flex-col p-6">
+            <h3 class="text-lg font-bold">Luna</h3>
+            <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt class="font-semibold">Alter:</dt>
               <dd>2 Jahre</dd>
               <dt class="font-semibold">Rasse:</dt>
@@ -191,36 +161,59 @@
               <dt class="font-semibold">Tierheim:</dt>
               <dd>Tierheim Köln</dd>
             </dl>
-            <div class="karte-beschreibung mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0">
-              <p>Luna schaut sich Neues erst einmal in Ruhe an. Hat sie Vertrauen gefasst, kommt sie von selbst zum Kuscheln und schnurrt, sobald du dich hinsetzt.</p>
-              <p class="mt-4">Am wohlsten fühlt sie sich in einem ruhigen Zuhause mit weichen Decken, einem Platz am Fenster und Menschen mit etwas Geduld.</p>
+            <div class="mt-auto pt-6">
+              <button
+                type="button"
+                popovertarget="luna-details"
+                class="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75"
+              >
+                Kennenlernen<span class="sr-only">: Luna</span>
+              </button>
             </div>
           </div>
-          <button
-            type="button"
-            popovertarget="luna-details"
-            popovertargetaction="hide"
-            aria-label="Schließen"
-            autofocus
-            class="karte-schliessen absolute top-4 right-4 size-10 cursor-pointer rounded-full bg-brand-dark text-lg font-bold text-white"
-          >
-            ✕
-          </button>
-        </dialog>
-      </article>
-    </div>
 
-    <!-- details/summary: Der Pfeil klappt die nächsten 3 Tiere auf, ohne JavaScript -->
-    <details class="group/mehr1">
-      <summary
-        aria-label="Weitere Tiere anzeigen"
-        class="mx-auto mt-8 flex size-12 cursor-pointer list-none items-center justify-center rounded-full bg-brand-dark hover:opacity-90 group-open/mehr1:hidden [&::-webkit-details-marker]:hidden"
-      >
-        <span aria-hidden="true" class="-mt-1 size-3 rotate-45 border-r-2 border-b-2 border-white"></span>
-      </summary>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 md:mt-6 md:grid-cols-3 md:gap-6">
+          <dialog
+            popover
+            id="luna-details"
+            aria-labelledby="luna-title"
+            class="karte-popup rounded-2xl bg-white text-brand-dark shadow-xl"
+          >
+            <img
+              src="assets/Pictures/Luna-unsplash.jpg"
+              alt="Getigerte Katze mit großen Augen liegt auf einer Decke"
+              class="karte-bild object-cover object-top"
+            />
+            <div class="karte-text">
+              <h3 id="luna-title" class="font-bold">Luna</h3>
+              <dl class="mt-3 shrink-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                <dt class="font-semibold">Alter:</dt>
+                <dd>2 Jahre</dd>
+                <dt class="font-semibold">Rasse:</dt>
+                <dd>Europäisch Kurzhaar</dd>
+                <dt class="font-semibold">Tierheim:</dt>
+                <dd>Tierheim Köln</dd>
+              </dl>
+              <div class="karte-beschreibung mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0">
+                <p>Luna schaut sich Neues erst einmal in Ruhe an. Hat sie Vertrauen gefasst, kommt sie von selbst zum Kuscheln und schnurrt, sobald du dich hinsetzt.</p>
+                <p class="mt-4">Am wohlsten fühlt sie sich in einem ruhigen Zuhause mit weichen Decken, einem Platz am Fenster und Menschen mit etwas Geduld.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              popovertarget="luna-details"
+              popovertargetaction="hide"
+              aria-label="Schließen"
+              autofocus
+              class="karte-schliessen absolute top-4 right-4 size-10 cursor-pointer rounded-full bg-brand-dark text-lg font-bold text-white"
+            >
+              ✕
+            </button>
+          </dialog>
+        </article>
+
+        <!-- Tier 4 bis 6: versteckt, bis der Pfeil zu weitere-1 oder weitere-2 springt (:target) -->
         <!-- Bruno: Ausschnitt nach rechts verschoben, damit er ganz drauf ist -->
-        <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+        <article id="weitere-1" class="karte hidden scroll-mt-4 flex-col overflow-hidden rounded-2xl bg-white shadow-sm group-has-[:target]/tiere:flex">
           <img
             src="assets/Pictures/bruno-unsplash.jpg"
             alt="Beagle mit rotem Halsband steht mit erhobener Rute auf einer Wiese"
@@ -287,7 +280,7 @@
         </article>
 
         <!-- Balu -->
-        <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+        <article class="karte hidden scroll-mt-4 flex-col overflow-hidden rounded-2xl bg-white shadow-sm group-has-[:target]/tiere:flex">
           <img
             src="assets/Pictures/Balu-unsplash.jpg"
             alt="Graue Katze mit bernsteinfarbenen Augen liegt auf einem Kratzmöbel am Fenster"
@@ -354,7 +347,7 @@
         </article>
 
         <!-- Milo -->
-        <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+        <article class="karte hidden scroll-mt-4 flex-col overflow-hidden rounded-2xl bg-white shadow-sm group-has-[:target]/tiere:flex">
           <img
             src="assets/Pictures/Milo-unsplash.jpg"
             alt="Border Collie macht Männchen auf einer Bergwiese und hält Blumen im Maul"
@@ -419,27 +412,50 @@
             </button>
           </dialog>
         </article>
-      </div>
 
-      <!-- Nächster Pfeil: liegt im ersten, erscheint also erst nach dem ersten Klick -->
-      <details class="group/mehr2">
-        <summary
-          aria-label="Weitere Tiere anzeigen"
-          class="mx-auto mt-8 flex size-12 cursor-pointer list-none items-center justify-center rounded-full bg-brand-dark hover:opacity-90 group-open/mehr2:hidden [&::-webkit-details-marker]:hidden"
-        >
-          <span aria-hidden="true" class="-mt-1 size-3 rotate-45 border-r-2 border-b-2 border-white"></span>
-        </summary>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2 md:mt-6 md:grid-cols-3 md:gap-6">
-          <!-- Oskar -->
-          <article class="karte flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm">
+        <!-- Tier 7: versteckt, bis der Pfeil zu weitere-2 springt -->
+        <!-- Oskar -->
+        <article id="weitere-2" class="karte hidden scroll-mt-4 flex-col overflow-hidden rounded-2xl bg-white shadow-sm target:flex">
+          <img
+            src="assets/Pictures/oskar-unsplash.jpg"
+            alt="Rote Maine-Coon-Katze liegt auf einem Holztisch und schaut nach oben"
+            class="aspect-15/14 w-full object-cover"
+          />
+          <div class="flex grow flex-col p-6">
+            <h3 class="text-lg font-bold">Oskar</h3>
+            <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+              <dt class="font-semibold">Alter:</dt>
+              <dd>6 Jahre</dd>
+              <dt class="font-semibold">Rasse:</dt>
+              <dd>Maine Coon</dd>
+              <dt class="font-semibold">Tierheim:</dt>
+              <dd>Tierheim Düsseldorf</dd>
+            </dl>
+            <div class="mt-auto pt-6">
+              <button
+                type="button"
+                popovertarget="oskar-details"
+                class="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75"
+              >
+                Kennenlernen<span class="sr-only">: Oskar</span>
+              </button>
+            </div>
+          </div>
+
+          <dialog
+            popover
+            id="oskar-details"
+            aria-labelledby="oskar-title"
+            class="karte-popup rounded-2xl bg-white text-brand-dark shadow-xl"
+          >
             <img
               src="assets/Pictures/oskar-unsplash.jpg"
               alt="Rote Maine-Coon-Katze liegt auf einem Holztisch und schaut nach oben"
-              class="aspect-15/14 w-full object-cover"
+              class="karte-bild object-cover"
             />
-            <div class="flex grow flex-col p-6">
-              <h3 class="text-lg font-bold">Oskar</h3>
-              <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+            <div class="karte-text">
+              <h3 id="oskar-title" class="font-bold">Oskar</h3>
+              <dl class="mt-3 shrink-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                 <dt class="font-semibold">Alter:</dt>
                 <dd>6 Jahre</dd>
                 <dt class="font-semibold">Rasse:</dt>
@@ -447,57 +463,52 @@
                 <dt class="font-semibold">Tierheim:</dt>
                 <dd>Tierheim Düsseldorf</dd>
               </dl>
-              <div class="mt-auto pt-6">
-                <button
-                  type="button"
-                  popovertarget="oskar-details"
-                  class="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-75"
-                >
-                  Kennenlernen<span class="sr-only">: Oskar</span>
-                </button>
+              <div class="karte-beschreibung mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0">
+                <p>Oskar ist ein sanfter Riese mit prächtigem Fell. Er ist neugierig, gern mittendrin und schaut dir am liebsten bei allem zu, was du tust.</p>
+                <p class="mt-4">Er freut sich über viel Platz, einen stabilen Kratzbaum und Menschen, die sich Zeit fürs Bürsten nehmen. Dafür bekommst du einen treuen Freund.</p>
               </div>
             </div>
-
-            <dialog
-              popover
-              id="oskar-details"
-              aria-labelledby="oskar-title"
-              class="karte-popup rounded-2xl bg-white text-brand-dark shadow-xl"
+            <button
+              type="button"
+              popovertarget="oskar-details"
+              popovertargetaction="hide"
+              aria-label="Schließen"
+              autofocus
+              class="karte-schliessen absolute top-4 right-4 size-10 cursor-pointer rounded-full bg-brand-dark text-lg font-bold text-white"
             >
-              <img
-                src="assets/Pictures/oskar-unsplash.jpg"
-                alt="Rote Maine-Coon-Katze liegt auf einem Holztisch und schaut nach oben"
-                class="karte-bild object-cover"
-              />
-              <div class="karte-text">
-                <h3 id="oskar-title" class="font-bold">Oskar</h3>
-                <dl class="mt-3 shrink-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-                  <dt class="font-semibold">Alter:</dt>
-                  <dd>6 Jahre</dd>
-                  <dt class="font-semibold">Rasse:</dt>
-                  <dd>Maine Coon</dd>
-                  <dt class="font-semibold">Tierheim:</dt>
-                  <dd>Tierheim Düsseldorf</dd>
-                </dl>
-                <div class="karte-beschreibung mt-6 min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0">
-                  <p>Oskar ist ein sanfter Riese mit prächtigem Fell. Er ist neugierig, gern mittendrin und schaut dir am liebsten bei allem zu, was du tust.</p>
-                  <p class="mt-4">Er freut sich über viel Platz, einen stabilen Kratzbaum und Menschen, die sich Zeit fürs Bürsten nehmen. Dafür bekommst du einen treuen Freund.</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                popovertarget="oskar-details"
-                popovertargetaction="hide"
-                aria-label="Schließen"
-                autofocus
-                class="karte-schliessen absolute top-4 right-4 size-10 cursor-pointer rounded-full bg-brand-dark text-lg font-bold text-white"
-              >
-                ✕
-              </button>
-            </dialog>
-          </article>
-        </div>
-      </details>
-    </details>
+              ✕
+            </button>
+          </dialog>
+        </article>
+      </div>
+
+      <!-- Auf- und Zuklappen ohne JavaScript: Die Pfeile sind Links zu den Tieren -->
+      <div class="mt-8 flex justify-center gap-4">
+        <!-- Zuklappen -->
+        <a
+          href="#tiere"
+          aria-label="Weniger Tiere anzeigen"
+          class="hidden group-has-[:target]/tiere:flex size-12 items-center justify-center rounded-full bg-brand-dark hover:opacity-90"
+        >
+          <span aria-hidden="true" class="mt-1 size-3 rotate-45 border-t-2 border-l-2 border-white"></span>
+        </a>
+
+        <!-- Aufklappen: erst Tier 4 bis 6, dann Tier 7 -->
+        <a
+          href="#weitere-1"
+          aria-label="Weitere Tiere anzeigen"
+          class="flex group-has-[:target]/tiere:hidden size-12 items-center justify-center rounded-full bg-brand-dark hover:opacity-90"
+        >
+          <span aria-hidden="true" class="-mt-1 size-3 rotate-45 border-r-2 border-b-2 border-white"></span>
+        </a>
+        <a
+          href="#weitere-2"
+          aria-label="Weitere Tiere anzeigen"
+          class="hidden group-has-[#weitere-1:target]/tiere:flex size-12 items-center justify-center rounded-full bg-brand-dark hover:opacity-90"
+        >
+          <span aria-hidden="true" class="-mt-1 size-3 rotate-45 border-r-2 border-b-2 border-white"></span>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
